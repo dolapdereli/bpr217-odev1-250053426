@@ -1,15 +1,14 @@
-class Oda {
     private final int odaNumarasi;
     private String odaTipi;
     private int kapasite;
     private double geceFiyati;
 
     public Oda(int odaNumarasi, String odaTipi, int kapasite, double geceFiyati) {
-        if (odaNumarasi < 1 || odaNumarasi > 100   ) {
-            throw new IllegalArgumentException("oda numarası 1 le 100 arasında olmalıdır");
+        if (odaNumarasi < 100 || odaNumarasi > 999) {
+            throw new IllegalArgumentException("Oda numarasi 100 ile 999 arasinda olmalidir.");
         }
         if (odaTipi == null || (!odaTipi.equals("Tek") && !odaTipi.equals("Çift") && !odaTipi.equals("Aile"))) {
-            throw new IllegalArgumentException("oda tipi tek çift veya aile olmalıdır");
+            throw new IllegalArgumentException("Oda tipi Tek, Çift veya Aile olmalidir.");
         }
         if (kapasite < 1 || kapasite > 6) {
             throw new IllegalArgumentException("Kapasite 1 ile 6 arasinda olmalidir.");
@@ -51,4 +50,3 @@ class Oda {
     public void bilgiYazdir() {
         System.out.println("Oda No: " + odaNumarasi + " | Tip: " + odaTipi + " | Kapasite: " + kapasite + " | Gece Fiyati: " + geceFiyati);
     }
-}
