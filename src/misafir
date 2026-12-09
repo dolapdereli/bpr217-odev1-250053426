@@ -5,28 +5,33 @@ public class Misafir {
 
     public Misafir(String ad, String soyad, String telefon) {
         if (ad == null || ad.isBlank()) {
-            throw new IllegalArgumentException("Ad boş olamaz.");
+            throw new IllegalArgumentException("Ad bos olamaz.");
         }
         if (soyad == null || soyad.isBlank()) {
-            throw new IllegalArgumentException("Soyad boş olamaz.");
+            throw new IllegalArgumentException("Soyad bos olamaz.");
         }
         telefonDogrula(telefon);
+
+        this.ad = ad;
+        this.soyad = soyad;
+        this.telefon = telefon;
     }
 
     private void telefonDogrula(String telefon) {
         if (telefon == null) {
-            throw new IllegalArgumentException("telefon boş bırakılamaz.");
+            throw new IllegalArgumentException("Telefon null olamaz.");
         }
         if (telefon.length() != 10 && telefon.length() != 11) {
-            throw new IllegalArgumentException("telefon numarası en az 11 haneli olmalıdır.");
+            throw new IllegalArgumentException("Telefon 10 veya 11 haneli olmalidir.");
         }
         for (int i = 0; i < telefon.length(); i++) {
             char karakter = telefon.charAt(i);
             if (karakter < '0' || karakter > '9') {
-                throw new IllegalArgumentException("telefon yalnizca rakamlardan olusmalidir.");
+                throw new IllegalArgumentException("Telefon yalnizca rakamlardan olusmalidir.");
             }
         }
     }
+
     public String getAd() {
         return ad;
     }
@@ -48,4 +53,3 @@ public class Misafir {
         return ad + " " + soyad;
     }
 }
-
