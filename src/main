@@ -5,9 +5,9 @@ public class Main {
         Misafir misafir1 = new Misafir("samet eren", "gürpınar", "05551234567");
         Misafir misafir2 = new Misafir("ceren", "Kaya", "5329876543");
 
-        Oda oda1 = new Oda(12, "Tek", 2, 1500.0);
-        Oda oda2 = new Oda(50, "Çift", 3, 2200.0);
-        Oda oda3 = new Oda(98, "Aile", 5, 3500.0);
+        Oda oda1 = new Oda(101, "Tek", 2, 1500.0);
+        Oda oda2 = new Oda(204, "Çift", 3, 2200.0);
+        Oda oda3 = new Oda(305, "Aile", 5, 3500.0);
 
         Rezervasyon rez1 = new Rezervasyon(misafir1, oda2, 2, 3);
         Rezervasyon rez2 = new Rezervasyon(misafir2, oda2, 3, 7);
@@ -21,13 +21,13 @@ public class Main {
         rez2.ozetYazdir();
         rez3.ozetYazdir();
 
-        System.out.println("Ortak Oda (Oda 54) Fiyat Guncellemesi Oncesi");
+        System.out.println("Ortak Oda (Oda " + oda2.getOdaNumarasi() + ") Fiyat Guncellemesi Oncesi");
         System.out.println("Rez 1 Toplam Ucret: " + rez1.toplamUcret());
         System.out.println("Rez 2 Toplam Ucret: " + rez2.toplamUcret());
 
         oda2.fiyatGuncelle(20);
 
-        System.out.println("Ortak Oda (Oda 50) Fiyat Guncellemesi Sonrasi (%20 Artiş)");
+        System.out.println("Ortak Oda (Oda " + oda2.getOdaNumarasi() + ") Fiyat Guncellemesi Sonrasi (%20 Artis)");
         System.out.println("Rez 1 Toplam Ucret: " + rez1.toplamUcret());
         System.out.println("Rez 2 Toplam Ucret: " + rez2.toplamUcret());
 
